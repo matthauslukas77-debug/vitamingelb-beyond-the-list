@@ -8,25 +8,74 @@
 }
 
 .stage {
-  min-height: 100%;
+  /* Feste Fensterhöhe, nicht `min-height`: Der Layoutkasten des Rahmens bleibt
+     844 px hoch, weil `transform` die Grösse im Fluss nicht verändert. Dürfte
+     die Bühne mitwachsen, schöbe sie das verkleinerte Telefon nach unten aus
+     dem Bild und hängte eine Bildlaufleiste an Luft, die niemand sieht. So
+     ragt der ungeskalierte Kasten oben und unten gleich weit hinaus, wird
+     abgeschnitten — und der Rahmen steht in der Mitte des Fensters. */
+  height: 100dvh;
   display: grid;
   place-items: center;
   padding: 24px;
+  overflow: hidden;
+  /* Bezugsrahmen für die Zentrierung unten. */
+  position: relative;
   background:
     radial-gradient(120% 90% at 50% 0%, #DDEFEE 0%, #CFE7E6 55%, #C3E0DF 100%);
 }
 
+/*
+ * Der Rahmen behält immer die Masse eines iPhone 14 Pro: 390 × 844.
+ *
+ * Vorher stand hier `max-height: calc(100dvh - 48px)`. Auf einem Bildschirm,
+ * der weniger als 892 px hoch ist — jeder Laptop mit sichtbarer Lesezeichen-
+ * leiste —, presste das die Höhe zusammen und liess die Breite stehen: aus dem
+ * Telefon wurde ein dicker Klotz, und die App darin bekam ein Seitenverhältnis,
+ * das es auf keinem Gerät gibt.
+ *
+ * Jetzt wird stattdessen **skaliert**. Innen bleibt alles exakt 390 px breit,
+ * die App rechnet also weiter mit den Massen, gegen die jeder Bildschirm
+ * ausgemessen wurde; nur das Bild wird kleiner. Text bleibt dabei scharf —
+ * skaliert wird der Vektor, nicht ein Pixelbild.
+ *
+ * Warum eine Treppe aus Medienabfragen und kein stufenloser Faktor: Der wäre
+ * `(100dvh - 48px) / 844px`, und CSS kann zwei Längen nicht durcheinander
+ * teilen — das Ergebnis wäre eine Zahl, und die kennt `calc()` nur als
+ * Eingabe, nie als Ausgabe. Ein stufenloser Faktor bräuchte JavaScript am
+ * `resize`, also einen Rechenweg für eine reine Ansichtssache. Die Stufen
+ * liegen bei rund sieben Prozent; beim Ziehen am Fensterrand sieht man sie,
+ * im Betrieb nie.
+ */
 .phone {
-  position: relative;
+  /* Absolut zentriert statt im Raster: Ein Rasterelement, das grösser ist als
+     sein Kasten, wird von jedem Browser an den Anfang geklemmt — sonst wäre
+     sein oberer Rand nicht mehr erreichbar. Der ungeskalierte Kasten ist hier
+     immer grösser, also läge das Telefon zu tief und hinge unten heraus. Aus
+     dem Fluss genommen gibt es keinen Überstand, den jemand klemmen könnte. */
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: var(--phone-w);
   height: var(--phone-h);
-  max-height: calc(100dvh - 48px);
   border-radius: 44px;
   padding: 10px;
   background: var(--petrol9);
   box-shadow: 0 30px 70px rgba(0, 41, 46, 0.35);
   flex: none;
+  transform: translate(-50%, -50%) scale(var(--phone-scale, 1));
 }
+
+/* Die Treppe. Jede Stufe trägt den Faktor, der noch am *unteren* Rand ihres
+   Bandes passt — so ragt der Rahmen an keiner Stelle über den Bildschirm. */
+@media (max-height: 891px) { :root { --phone-scale: .92; } }
+@media (max-height: 831px) { :root { --phone-scale: .85; } }
+@media (max-height: 771px) { :root { --phone-scale: .78; } }
+@media (max-height: 711px) { :root { --phone-scale: .71; } }
+@media (max-height: 651px) { :root { --phone-scale: .64; } }
+@media (max-height: 591px) { :root { --phone-scale: .57; } }
+@media (max-height: 531px) { :root { --phone-scale: .50; } }
+@media (max-height: 471px) { :root { --phone-scale: .43; } }
 
 .phone__screen {
   position: relative;
@@ -139,6 +188,8 @@
     background: var(--surface-app);
   }
 
+  .stage { height: auto; min-height: 100%; overflow: visible; }
+
   .phone {
     width: 100%;
     height: 100dvh;
@@ -147,6 +198,13 @@
     padding: 0;
     background: none;
     box-shadow: none;
+    /* Auf dem Gerät selbst gibt es nichts zu verkleinern und nichts zu
+       zentrieren — die App füllt den Bildschirm. Ohne diese drei Zeilen griffe
+       die Treppe oben im Querformat und schrumpfte die ganze App. */
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
   }
 
   .phone__screen { border-radius: 0; }
