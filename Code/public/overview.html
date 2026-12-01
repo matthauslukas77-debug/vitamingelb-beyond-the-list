@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alle Bildschirme · Vitamin Gelb</title>
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<style>
+  :root {
+    --bg: #f3f5f5;
+    --card: #ffffff;
+    --ink: #1d2a2c;
+    --muted: #5e6e70;
+    --line: #dde4e4;
+    --petrol: #0f5f6b;
+    --ours: #ffcc00;
+    --ours-ink: #3a2f00;
+    --phone: #1d2a2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121819; --card: #1b2324; --ink: #e8eeee; --muted: #9aabad;
+      --line: #2c3739; --petrol: #6fc3cf; --phone: #000;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header, main { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+  header { padding-top: 40px; padding-bottom: 8px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .lead { color: var(--muted); max-width: 70ch; margin: 0 0 20px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 8px; }
+  .bar span { color: var(--muted); font-size: 13px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--card); }
+  .seg button {
+    font: inherit; font-size: 14px; border: 0; background: none; color: var(--ink);
+    padding: 6px 14px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--petrol); color: #fff; }
+  @media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { color: #071214; } }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .03em;
+    text-transform: uppercase; border-radius: 4px; padding: 1px 6px; vertical-align: 1px;
+  }
+  .tag.ours { background: var(--ours); color: var(--ours-ink); }
+  .tag.pf { background: var(--line); color: var(--muted); }
+  h2 { font-size: 20px; margin: 36px 0 4px; }
+  h2 + p { color: var(--muted); margin: 0 0 16px; max-width: 70ch; }
+  .grid {
+    display: grid; gap: 28px 20px;
+    grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .phone {
+    /* App läuft in 390 × 844, verkleinert. */
+    --s: .56;
+    width: calc(390px * var(--s) + 12px); height: calc(844px * var(--s) + 12px);
+    padding: 6px; border-radius: 30px; background: var(--phone);
+    overflow: hidden; position: relative; align-self: center;
+  }
+  .phone iframe {
+    width: 390px; height: 844px; border: 0; border-radius: 24px; background: #fff;
+    transform: scale(var(--s)); transform-origin: 0 0; display: block;
+  }
+  figcaption { padding: 0 4px; }
+  figcaption b { display: block; font-size: 15px; }
+  figcaption p { margin: 2px 0 4px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+  figcaption a { color: var(--petrol); font-size: 13px; text-decoration: none; font-weight: 600; }
+  figcaption a:hover { text-decoration: underline; }
+  footer { max-width: 1400px; margin: 48px auto 40px; padding: 0 24px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 560px) {
+    header, main, footer { padding-left: 16px; padding-right: 16px; }
+    h1 { font-size: 24px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Alle Bildschirme</h1>
+  <p class="lead">
+    Der Prototyp auf einen Blick: der Nachbau der PostFinance-App und darüber unsere Schicht.
+    Jeder Bildschirm ist live eingebettet, ihr könnt darin scrollen und tippen.
+    «Öffnen» zeigt ihn gross im eigenen Tab. Alle Daten sind erfunden.
+  </p>
+  <div class="bar">
+    <span>Persona</span>
+    <div class="seg" role="group" aria-label="Persona">
+      <button type="button" data-p="bruno" aria-pressed="true">Bruno</button>
+      <button type="button" data-p="reto" aria-pressed="false">Reto</button>
+      <button type="button" data-p="nino" aria-pressed="false">Nino</button>
+      <button type="button" data-p="livia" aria-pressed="false">Livia</button>
+    </div>
+    <div class="legend">
+      <span><i class="tag ours">Neu</i> unsere Schicht</span>
+      <span><i class="tag pf">Nachbau</i> was die App heute hat</span>
+    </div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer>
+  Vitamin Gelb · BärnHäckt 2026 · Challenge «PostFinance – Beyond the List» ·
+  <a href="/">Zum Prototyp</a>
+</footer>
+
+<script>
+  /* Jeder Eintrag ist ein Deep Link der App (siehe src/App.tsx, readScreen). */
+  const GROUPS = [
+    {
+      title: 'Unsere Schicht',
+      note: 'Was wir neu gebaut haben. Es beantwortet die drei Fragen der Challenge: Was ist regelmässig, was ist ungewöhnlich, was verändert sich?',
+      ours: true,
+      screens: [
+        { t: 'Kontokarte mit Prognose', d: 'Der Saldo mit Verlauf und dem, was bis Monatsende feststeht. Tiefster Stand und nächster Eingang.', q: '' },
+        { t: 'Signale', d: 'Was sich verändert hat, ungefragt: teureres Abo, höherer Lohn, fehlende Zahlung.', q: 'screen=signals' },
+        { t: 'Cockpit · Budget', d: 'Eine Blase je Kategorie: Ring ist das Budget, Füllung was weg ist.', q: 'screen=cockpit&view=budget' },
+        { t: 'Cockpit · Analyse', d: 'Der laufende Monat auf einen Blick, über alle Konten.', q: 'screen=cockpit&view=analysis' },
+        { t: 'Cockpit · Wiederkehrend', d: 'Alle Abos und Daueraufträge, mit dem Betrag pro Jahr.', q: 'screen=cockpit&view=recurring' },
+        { t: 'Budgetkategorie', d: 'Eine Kategorie im Detail, verglichen mit dem PostFinance-Budgetrechner.', q: 'screen=category&category=reside' },
+        { t: 'Budget einrichten', d: 'Zwei Fragen statt sieben. Den Rest kennen die Buchungen schon.', q: 'screen=budget' },
+        { t: 'Zuordnen', d: 'Unklare Quelle in den Topf ziehen. Gilt für alle Buchungen dieses Händlers.', q: 'screen=assign' },
+        { t: 'Frag deine Zahlen', d: 'Dieselbe Suchzeile: «Wofür gebe ich am meisten aus?» Gerechnet wird im Code.', q: 'screen=search' },
+        { t: 'Abo im Detail', d: 'Eine wiederkehrende Zahlung: Verlauf, Preisänderung, nächster Termin. Bei Reto: Adobe, still teurer geworden.', q: () => 'screen=series&series=' + encodeURIComponent(SERIES[persona]) },
+      ],
+    },
+    {
+      title: 'Nachbau der PostFinance-App',
+      note: 'Die App v6, nach den offiziellen Screenshots. Bewusst ohne eigene Ideen. Wo unsere Schicht eingehängt ist, ersetzt sie einen Baustein an derselben Stelle.',
+      ours: false,
+      screens: [
+        { t: 'Start', d: 'Der Einstieg mit allen Konten.', q: 'tab=home' },
+        { t: 'Kontodetail', d: 'Die Buchungsliste eines Kontos.', q: 'screen=account' },
+        { t: 'Zahlungen', d: 'Der Reiter Zahlungen.', q: 'tab=payments' },
+        { t: 'Zahlung erfassen', d: 'Der Zahlungsfluss. Läuft vollständig durch, bucht aber nicht.', q: 'screen=pay' },
+        { t: 'Kontoübertrag', d: 'Geld zwischen eigenen Konten verschieben.', q: 'screen=transfer' },
+        { t: 'Scannen', d: 'QR-Rechnung scannen.', q: 'screen=scan' },
+        { t: 'Wiederkehrende Zahlungen', d: '«Meine Abos». Gibt es in der App schon.', q: 'screen=recurring' },
+        { t: 'Einnahmen', d: 'Detailseite der Analysen.', q: 'screen=income' },
+        { t: 'Ausgaben', d: 'Detailseite der Analysen.', q: 'screen=expenses' },
+        { t: 'Anlegen', d: 'Der Reiter Anlegen.', q: 'tab=invest' },
+        { t: 'Angebote', d: 'Der Reiter Angebote.', q: 'tab=offers' },
+        { t: 'Services', d: 'Der Reiter Services.', q: 'tab=services' },
+        { t: 'Profil und Einstellungen', d: 'Die Übersicht der Einstellungen.', q: 'screen=settings' },
+        { t: 'Mitteilungen', d: 'Ein Abschnitt der Einstellungen.', q: 'screen=settings&section=notifications' },
+      ],
+    },
+  ]
+
+  /* Je Persona eine Reihe, die `detectRecurring` tatsächlich findet (Schlüssel = normalisierter Händler). */
+  const SERIES = {
+    reto: 'ADOBE CREATIVE CLOUD',
+    nino: 'ADOBE CREATIVE CLOUD',
+    livia: 'NETFLIX COM',
+    bruno: 'SWISSCOM (SCHWEIZ) AG',
+  }
+
+  let persona = 'bruno'
+  try { persona = localStorage.getItem('overview.persona') || persona } catch {}
+
+  const main = document.getElementById('main')
+
+  function url(q) {
+    if (typeof q === 'function') q = q()
+    return '/?persona=' + persona + (q ? '&' + q : '')
+  }
+
+  function render() {
+    main.textContent = ''
+    for (const g of GROUPS) {
+      const h = document.createElement('h2')
+      h.innerHTML = g.title + ' <i class="tag ' + (g.ours ? 'ours">Neu' : 'pf">Nachbau') + '</i>'
+      const p = document.createElement('p')
+      p.textContent = g.note
+      const grid = document.createElement('div')
+      grid.className = 'grid'
+      for (const s of g.screens) {
+        const fig = document.createElement('figure')
+        const phone = document.createElement('div')
+        phone.className = 'phone'
+        const frame = document.createElement('iframe')
+        frame.loading = 'lazy'
+        frame.title = s.t
+        frame.src = url(s.q)
+        phone.appendChild(frame)
+        const cap = document.createElement('figcaption')
+        const b = document.createElement('b'); b.textContent = s.t
+        const d = document.createElement('p'); d.textContent = s.d
+        const a = document.createElement('a')
+        a.href = url(s.q); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Öffnen ↗'
+        cap.append(b, d, a)
+        fig.append(phone, cap)
+        grid.appendChild(fig)
+      }
+      main.append(h, p, grid)
+    }
+  }
+
+  for (const btn of document.querySelectorAll('.seg button')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.p === persona))
+    btn.addEventListener('click', () => {
+      persona = btn.dataset.p
+      try { localStorage.setItem('overview.persona', persona) } catch {}
+      for (const other of document.querySelectorAll('.seg button')) {
+        other.setAttribute('aria-pressed', String(other === btn))
+      }
+      render()
+    })
+  }
+
+  render()
+</script>
+</body>
+</html>
